@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jayant-kumar-sharma-dev-portfolio.vercel.app/sitemap.xml
-
+Sitemap: https://jayant-kumar-sharma-dev-portfolio.onrender.com/sitemap.xml
