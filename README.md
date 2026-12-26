@@ -118,47 +118,6 @@ PORTFOLIO/
 
 ---
 
-## 💻 Local Development
-
-Because this project is built entirely on native web standards without bundlers or transpilers, you can run it locally with any static web server:
-
-### Option 1: VS Code Live Server (Recommended)
-1. Open this repository in [Visual Studio Code](https://code.visualstudio.com/).
-2. Install the **Live Server** extension by *Ritwick Dey*.
-3. Right-click on `index.html` and select **"Open with Live Server"**.
-
-### Option 2: Python HTTP Server
-If you have Python installed, open your terminal in the project directory:
-
-```bash
-# Python 3.x
-python -m http.server 8000
-```
-Then visit `http://localhost:8000` in your web browser.
-
-### Option 3: Node.js (npx serve)
-```bash
-npx serve .
-```
-
----
-
-## 🚀 Deployment
-
-The portfolio is structured for static deployment on any modern platform:
-
-1. **Vercel:**
-   - Push this repository to GitHub.
-   - Import the project into [Vercel](https://vercel.com).
-   - Set Framework Preset to **"Other"** (Root directory: `./`).
-   - Click **Deploy**.
-
-2. **GitHub Pages:**
-   - Go to your repository settings on GitHub.
-   - Under **Pages**, select the `master` or `main` branch and folder `/ (root)`.
-   - Save to publish at `https://<username>.github.io/<repo>/`.
-
----
 
 ## 📬 Connect & Author
 
