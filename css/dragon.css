@@ -386,3 +386,32 @@
     z-index: 1050;
     display: block;
   }
+
+  /* 8. Desktop-Only Dragon Notice & Small-Screen (<576px) Suppression */
+  .dragon-desktop-notice {
+    display: none;
+    margin-top: 1.15rem;
+    padding: 0.65rem 0.95rem;
+    max-width: 340px;
+    background: rgba(18, 18, 18, 0.85);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 575.98px) {
+    #dragon-canvas-container,
+    #dragon-interactive-controls,
+    #dragon-intro-overlay,
+    #dragon-loading-indicator {
+      display: none !important;
+    }
+
+    .dragon-desktop-notice {
+      display: inline-block;
+    }
+  }

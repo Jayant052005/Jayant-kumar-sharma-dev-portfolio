@@ -23,9 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initClickFire();
 
   // Performance Optimization: Defer 3D Dragon initialization for optimal Core Web Vitals (TBT < 50ms)
+  // On screens under 576px, keep the 3D dragon uninitialized until resized to >= 576px
+  const mobileDragonQuery = window.matchMedia('(max-width: 575.98px)');
   let dragonInitialized = false;
   const startDragon = () => {
-    if (dragonInitialized) return;
+    if (dragonInitialized || mobileDragonQuery.matches) return;
     dragonInitialized = true;
     cleanupListeners();
     initDragonScene();
@@ -38,23 +40,37 @@ document.addEventListener('DOMContentLoaded', () => {
     interactionEvents.forEach((evt) => window.removeEventListener(evt, onUserInteraction));
   };
 
-  interactionEvents.forEach((evt) => {
-    window.addEventListener(evt, onUserInteraction, { passive: true, once: true });
-  });
-
-  const enterBtn = document.getElementById('dragon-enter-btn');
-  if (enterBtn) {
-    enterBtn.addEventListener('click', startDragon, { once: true });
-  }
-
-  // Idle fallback after initial paint
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(() => {
+  const onViewportChange = (e) => {
+    if (!e.matches) {
       startDragon();
-    }, { timeout: 1200 });
+    }
+  };
+
+  if (typeof mobileDragonQuery.addEventListener === 'function') {
+    mobileDragonQuery.addEventListener('change', onViewportChange);
+  } else if (typeof mobileDragonQuery.addListener === 'function') {
+    mobileDragonQuery.addListener(onViewportChange);
   }
-  // Guaranteed timer fallback ensures scene starts even in headless test runners without user gesture
-  setTimeout(startDragon, 1200);
+
+  if (!mobileDragonQuery.matches) {
+    interactionEvents.forEach((evt) => {
+      window.addEventListener(evt, onUserInteraction, { passive: true, once: true });
+    });
+
+    const enterBtn = document.getElementById('dragon-enter-btn');
+    if (enterBtn) {
+      enterBtn.addEventListener('click', startDragon, { once: true });
+    }
+
+    // Idle fallback after initial paint
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => {
+        startDragon();
+      }, { timeout: 1200 });
+    }
+    // Guaranteed timer fallback ensures scene starts even in headless test runners without user gesture
+    setTimeout(startDragon, 1200);
+  }
 
   window.__START_DRAGON__ = startDragon;
 });
